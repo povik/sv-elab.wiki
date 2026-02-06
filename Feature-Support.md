@@ -2,7 +2,7 @@ The primary reference for SystemVerilog, the Language Reference Manual (LRM), de
 
 The table below lists select sections of IEEE 1800-2017 and reports the status of support in yosys-slang. Features listed as unsupported or partially supported are considered synthesizable and in scope for future yosys-slang development.
 
-The table is under construction.
+The table is under construction. Feel free to contribute by filling missing data or refining existing entries.
 
 | Section | Status | Note |
 |---------|-------------|---------|
