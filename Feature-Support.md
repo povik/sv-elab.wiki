@@ -1,8 +1,8 @@
-The primary reference for SystemVerilog, the Language Reference Manual (LRM), defines syntax and simulation semantics. It does not define which parts of the language are synthesizable, nor does it define the expected deviation of synthesis semantics from simulation semantics. On these questions yosys-slang does not follow a formal specification but aims for compatibility with industrial synthesis tools.
+The tool can parse all of the SystemVerilog language but only some language features are accepted when used in modules chosen for synthesis. The table below lists select sections of the 2017 version of the SystemVerilog Language Reference Manual (IEEE 1800-2017) and reports the status of synthesis support for individual language features.
 
-The table below lists select sections of IEEE 1800-2017 and reports the status of support in yosys-slang. Features listed as unsupported or partially supported are considered synthesizable and in scope for future yosys-slang development.
+The Language Reference Manual defines syntax and simulation semantics. It does not define which parts of the language are synthesizable, nor does it define the expected deviation of synthesis semantics from simulation semantics. On these questions yosys-slang does not follow a formal specification but aims for compatibility with industrial synthesis tools.
 
-The table is under construction. Feel free to contribute by filling missing data or refining existing entries.
+Features listed as unsupported or partially supported are considered synthesizable and in scope for future yosys-slang development. The table is under construction. Feel free to contribute by filling missing data or refining existing entries.
 
 | Section | Status | Note |
 |---------|-------------|---------|
@@ -48,38 +48,32 @@ The table is under construction. Feel free to contribute by filling missing data
 | 7.10 Queues | **non-synthesizable** | Supported in constant functions |
 | 7.11 Array querying functions | **unsupported** | Supported in constant functions |
 | 7.12 Array manipulation methods | **unsupported** | Supported in constant functions |
-| 8. Classes | *no data* | |
-| 8.1 General | *no data* | |
-| 8.2 Overview | *no data* | |
-| 8.3 Syntax | *no data* | |
-| 8.4 Objects (class instance) | *no data* | |
-| 8.5 Object properties and object parameter data | *no data* | |
-| 8.6 Object methods | *no data* | |
-| 8.7 Constructors | *no data* | |
-| 8.8 Typed constructor calls | *no data* | |
-| 8.9 Static class properties | *no data* | |
-| 8.10 Static methods | *no data* | |
-| 8.11 This | *no data* | |
-| 8.12 Assignment, renaming, and copying | *no data* | |
-| 8.13 Inheritance and subclasses | *no data* | |
-| 8.14 Overridden members | *no data* | |
-| 8.15 Super | *no data* | |
-| 8.16 Casting | *no data* | |
-| 8.17 Chaining constructors | *no data* | |
-| 8.18 Data hiding and encapsulation | *no data* | |
-| 8.19 Constant class properties | *no data* | |
-| 8.20 Virtual methods | *no data* | |
-| 8.21 Abstract classes and pure virtual methods | *no data* | |
-| 8.22 Polymorphism: dynamic method lookup | *no data* | |
-| 8.23 Class scope resolution operator :: | *no data* | |
-| 8.24 Out-of-block declarations | *no data* | |
-| 8.25 Parameterized classes | *no data* | |
-| 8.26 Interface classes | *no data* | |
-| 8.27 Typedef class | *no data* | |
-| 8.28 Classes and structures | *no data* | |
-| 8.29 Memory management | *no data* | |
-| 9. Processes | *no data* | |
-| 9.1 General | *no data* | |
+| **8. Classes** | | |
+| 8.4 Objects (class instance) | **non-synthesizable** | |
+| 8.5 Object properties and object parameter data | **non-synthesizable** | |
+| 8.6 Object methods | **non-synthesizable** | |
+| 8.7 Constructors | **non-synthesizable** | |
+| 8.8 Typed constructor calls | **non-synthesizable** | |
+| 8.9 Static class properties | **non-synthesizable** | Accessing `static const` properties to be supported in the future |
+| 8.10 Static methods | **supported** | |
+| 8.11 This | **non-synthesizable**  | |
+| 8.12 Assignment, renaming, and copying | **non-synthesizable** | |
+| 8.13 Inheritance and subclasses | **supported** | |
+| 8.14 Overridden members | **non-synthesizable** | |
+| 8.15 Super | **non-synthesizable** | |
+| 8.16 Casting | **non-synthesizable** | |
+| 8.17 Chaining constructors | **non-synthesizable** | |
+| 8.18 Data hiding and encapsulation | **non-synthesizable** | |
+| 8.19 Constant class properties | **non-synthesizable** | Accessing `static const` properties to be supported in the future |
+| 8.20 Virtual methods | **non-synthesizable** | |
+| 8.21 Abstract classes and pure virtual methods | **non-synthesizable** | |
+| 8.22 Polymorphism: dynamic method lookup | **non-synthesizable** | |
+| 8.23 Class scope resolution operator :: | **supported** | |
+| 8.24 Out-of-block declarations | **supported** | |
+| 8.25 Parameterized classes | **supported** | |
+| 8.26 Interface classes | **supported** | |
+| 8.27 Typedef class | **supported** | |
+| 9. Processes | | |
 | 9.2 Structured procedures | *no data* | |
 | 9.3 Block statements | *no data* | |
 | 9.4 Procedural timing controls | *no data* | |
