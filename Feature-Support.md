@@ -1,4 +1,4 @@
-The tool can parse all of the SystemVerilog language but only some language features are accepted when used in modules chosen for synthesis. The table below lists select sections of the 2017 version of the SystemVerilog Language Reference Manual (IEEE 1800-2017) and reports the status of synthesis support for individual language features.
+The tool can parse all of the SystemVerilog language but will only accept some language features in modules chosen for synthesis. The table below lists select sections of the 2017 version of the SystemVerilog Language Reference Manual (IEEE 1800-2017) and reports the status of synthesis support for individual language features.
 
 The Language Reference Manual defines syntax and simulation semantics. It does not define which parts of the language are synthesizable, nor does it define the expected deviation of synthesis semantics from simulation semantics. On these questions yosys-slang does not follow a formal specification but aims for compatibility with industrial synthesis tools.
 
@@ -11,7 +11,7 @@ Features listed as unsupported or partially supported are considered synthesizab
 | 3.4 Programs | **non-synthesizable** | |
 | 3.5 Interfaces | **supported** | TODO: link to hierarchy page with limitations |
 | 3.6 Checkers | **no data** | |
-| 3.7 Primitives | **partial support** | See sections 28 and 29 |
+| 3.7 Primitives | | See sections 28 and 29 |
 | 3.8 Subroutines | **supported** | |
 | 3.9 Packages | **supported** | |
 | 3.10 Configurations | **supported** | |
@@ -74,41 +74,30 @@ Features listed as unsupported or partially supported are considered synthesizab
 | 8.26 Interface classes | **supported** | |
 | 8.27 Typedef class | **supported** | |
 | 9. Processes | | |
-| 9.2 Structured procedures | *no data* | |
-| 9.3 Block statements | *no data* | |
-| 9.4 Procedural timing controls | *no data* | |
-| 9.5 Process execution threads | *no data* | |
-| 9.6 Process control | *no data* | |
-| 9.7 Fine-grain process control | *no data* | |
-| 10. Assignment statements | *no data* | |
-| 10.1 General | *no data* | |
-| 10.2 Overview | *no data* | |
-| 10.3 Continuous assignments | *no data* | |
-| 10.4 Procedural assignments | *no data* | |
-| 10.5 Variable declaration assignment (variable initialization) | *no data* | |
-| 10.6 Procedural continuous assignments | *no data* | |
-| 10.7 Assignment extension and truncation | *no data* | |
-| 10.8 Assignment-like contexts | *no data* | |
-| 10.9 Assignment patterns | *no data* | |
-| 10.10 Unpacked array concatenation | *no data* | |
-| 10.11 Net aliasing | *no data* | |
-| 11. Operators and expressions | *no data* | |
-| 11.1 General | *no data* | |
-| 11.2 Overview | *no data* | |
-| 11.3 Operators | *no data* | |
-| 11.4 Operator descriptions | *no data* | |
-| 11.5 Operands | *no data* | |
-| 11.6 Expression bit lengths | *no data* | |
-| 11.7 Signed expressions | *no data* | |
-| 11.8 Expression evaluation rules | *no data* | |
-| 11.9 Tagged union expressions and member access | *no data* | |
-| 11.10 String literal expressions | *no data* | |
-| 11.11 Minimum, typical, and maximum delay expressions | *no data* | |
-| 11.12 Let construct | *no data* | |
-| 12. Procedural programming statements | *no data* | |
-| 12.1 General | *no data* | |
-| 12.2 Overview | *no data* | |
-| 12.3 Syntax | *no data* | |
+| 9.2 Structured procedures | **supported** | `final` procedures ignored, `initial` procedures executed to initialize ROMs and variables <br/> `$readmemh` support missing, see [#126](https://github.com/povik/yosys-slang/issues/126) |
+| 9.3 Block statements | **supported** | Parallel blocks (fork-join) non-synthesizable |
+| 9.4 Procedural timing controls | **supported** | Support is for synthesizable subset of timing controls in the opening of `always`, `always_ff` procedures <br/> Delay control (`#1` etc.) non-synthesizable, pass `--ignore-timing` to ignore <br/> `wait` non-synthesizable <br/> `iff` unsupported |
+| 9.6 Process control | **non-synthesizable** | |
+| 9.7 Fine-grain process control | **non-synthesizable** | |
+| 10. Assignment statements | **supported** | Drive strength and charge strength non-synthesizable |
+| 10.3 Continuous assignments | **supported** | |
+| 10.4 Procedural assignments | **supported** | |
+| 10.5 Variable declaration assignment (variable initialization) | **supported** | |
+| 10.6 Procedural continuous assignments | **non-synthesizable** | |
+| 10.9 Assignment patterns | **supported** | |
+| 10.10 Unpacked array concatenation | **supported** | |
+| 10.11 Net aliasing | **unsupported** | |
+| 11. Operators and expressions | | |
+| 11.3 Operators | **supported** | Operations on real operands non-synthesizable except in constant functions |
+| 11.4 Operator descriptions | | See 11.3 |
+| 11.6 Expression bit lengths | **supported** | |
+| 11.7 Signed expressions | **supported** | |
+| 11.8 Expression evaluation rules | **supported** | |
+| 11.9 Tagged union expressions and member access | **non-synthesizable** | |
+| 11.10 String literal expressions | **supported** | |
+| 11.11 Minimum, typical, and maximum delay expressions | **non-synthesizable** | |
+| 11.12 Let construct | **supported** | |
+| 12. Procedural programming statements | | |
 | 12.4 Conditional if–else statement | *no data* | |
 | 12.5 Case statement | *no data* | |
 | 12.6 Pattern matching conditional statements | *no data* | |
