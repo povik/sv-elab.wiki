@@ -16,7 +16,7 @@ Features listed as unsupported or partially supported are considered synthesizab
 | 3.9 Packages | **supported** | |
 | 3.10 Configurations | **supported** | |
 | **6. Data types** | | |
-| 6.6 Net types | **partial support** | Net types `wand` `wor` `triand` `trior` `tri0` `tri1` `trireg` `supply0` `supply1` unsupported <br />`interconnect` unsupported |
+| 6.6 Net types | **partial support** | Net types `tri0` `tri1` `trireg` `supply0` `supply1` unsupported <br />`interconnect` unsupported |
 | 6.7 Net declarations | **supported** | |
 | 6.8 Variable declarations | **supported** | |
 | 6.9 Vector declarations | **supported** | |
@@ -74,7 +74,7 @@ Features listed as unsupported or partially supported are considered synthesizab
 | 8.26 Interface classes | **supported** | |
 | 8.27 Typedef class | **supported** | |
 | 9. Processes | | |
-| 9.2 Structured procedures | **supported** | `final` procedures ignored, `initial` procedures executed to initialize ROMs and variables <br/> `$readmemh` support missing, see [#126](https://github.com/povik/yosys-slang/issues/126) |
+| 9.2 Structured procedures | **supported** | `final` procedures ignored, `initial` procedures executed to initialize ROMs and variables |
 | 9.3 Block statements | **supported** | Parallel blocks (fork-join) non-synthesizable |
 | 9.4 Procedural timing controls | **supported** | Support is for synthesizable subset of timing controls in the opening of `always`, `always_ff` procedures <br/> Delay control (`#1` etc.) non-synthesizable, pass `--ignore-timing` to ignore <br/> `wait` non-synthesizable <br/> `iff` unsupported |
 | 9.6 Process control | **non-synthesizable** | |
