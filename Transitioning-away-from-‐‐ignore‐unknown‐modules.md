@@ -2,11 +2,11 @@ Starting with revision `TBD` the `--ignore-unknown-modules` option, which allowe
 
 # Rationale
 
-Designs involving modules with unspecified directions, port sizes and port types cannot be reliably elaborated. We don't wish to maintain this option going forward and request users to migrate to alternative solutions. The last revision supporting this option is `TBD`.
+Designs involving modules with unspecified port directions, port sizes and port types cannot be reliably elaborated. We don't wish to maintain this option going forward and request users to migrate to alternative solutions. The last revision supporting this option is `TBD`.
 
 # Suggested steps
 
-If you were relying on `--ignore-unknown-modules` to instantiate technology primitives, or parts of the design written in another language, you will need to adjust your script or file list to include a blackbox definition of the foreign modules in time for design elaboration. The definitions can come from one of the following sources:
+If you were relying on `--ignore-unknown-modules` to instantiate technology primitives, or parts of the design written in another language, you will need to adjust your script or file list to load a blackbox definition of foreign modules in time for design elaboration. The definitions can come from one of the following sources:
 
 ## Liberty files
 
@@ -22,7 +22,7 @@ Blackbox definitions for technology primitives, or parts of the design written i
 
 ## Other sources
 
-Any definitions loaded into Yosys when `read_slang` is called are visible and can be instantiated from the SystemVerilog design hierarchy.
+Any definitions loaded into Yosys by the time `read_slang` is called are visible and can be instantiated from the SystemVerilog design hierarchy. One limitation is that such definitions don't allow setting parameters. If you need to set parameters, supply a `.sv` blackbox definition to `read_slang` directly instead of, or in addition to, loading a definition into Yosys ahead of `read_slang`.
 
 # Getting help
 
