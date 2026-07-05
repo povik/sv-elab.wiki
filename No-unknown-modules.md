@@ -1,8 +1,8 @@
-Starting with revision `TBD` the `--ignore-unknown-modules` option, which allowed instantiation of unknown (undefined) modules, will cease to be supported. Instead appropriate definitions need to be supplied for all modules which are part of the design hierarchy undergoing conversion to a netlist.
+Starting with revision [`3774661`](https://github.com/povik/yosys-slang/commit/3774661cf8cf769c621575d18ffb302f26f0b60b) the `--ignore-unknown-modules` option, which allowed instantiation of unknown (undefined) modules, will cease to be supported. Instead appropriate definitions need to be supplied for all modules which are part of the design hierarchy undergoing conversion to a netlist.
 
 # Rationale
 
-Designs involving modules with unspecified port directions, port sizes and port types cannot be reliably elaborated. We don't wish to maintain this option going forward and request users to migrate to alternative solutions. The last revision supporting this option is `TBD`.
+Designs involving modules with unspecified port directions, port sizes and port types cannot be reliably elaborated. We don't wish to maintain this option going forward and request users to migrate to alternative solutions. The last revision supporting this option is [`b08e87c`](https://github.com/povik/yosys-slang/commit/b08e87ca0de19490f98f5c2937fd933c55cbfc30).
 
 # Suggested steps
 
