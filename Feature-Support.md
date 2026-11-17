@@ -1,8 +1,8 @@
 The tool can parse all of the SystemVerilog language but will only accept some language features in modules chosen for synthesis. The table below lists select sections of the 2017 version of the SystemVerilog Language Reference Manual (IEEE 1800-2017) and reports the status of synthesis support for individual language features.
 
-The Language Reference Manual defines syntax and simulation semantics. It does not define which parts of the language are synthesizable, nor does it define the expected deviation of synthesis semantics from simulation semantics. On these questions yosys-slang does not follow a formal specification but aims for compatibility with industrial synthesis tools.
+The Language Reference Manual defines syntax and simulation semantics. It does not define which parts of the language are synthesizable, nor does it define the expected deviation of synthesis semantics from simulation semantics. On these questions sv-elab does not follow a formal specification but aims for compatibility with industrial synthesis tools.
 
-Features listed as unsupported or partially supported are considered synthesizable and in scope for future yosys-slang development. The table is under construction. Feel free to contribute by filling missing data or refining existing entries.
+Features listed as unsupported or partially supported are considered synthesizable in theory and in scope for future sv-elab development. The table is under construction. Feel free to contribute by filling missing data or refining existing entries.
 
 | Section | Status | Note |
 |---------|-------------|---------|
